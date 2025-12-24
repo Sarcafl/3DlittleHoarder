@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=3 uid="uid://1xfic0py8lgk"]
+
+[ext_resource type="PackedScene" uid="uid://uuoq0p7yf65a" path="res://Scenes/TrashObjectCreator(Inherited)/trash_base.tscn" id="1_l28c0"]
+[ext_resource type="Resource" uid="uid://ctih3j6jgvlsh" path="res://Inventory/Trash Resource Data/test_trash.tres" id="2_ronu1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ib0ue"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l28c0"]
+
+[node name="test_trash" instance=ExtResource("1_l28c0")]
+data = ExtResource("2_ronu1")
+
+[node name="MeshInstance3D" parent="." index="0"]
+mesh = SubResource("BoxMesh_ib0ue")
+
+[node name="CollisionShape3D" parent="." index="1"]
+shape = SubResource("BoxShape3D_l28c0")

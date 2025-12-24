@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TrashData" load_steps=3 format=3 uid="uid://ctih3j6jgvlsh"]
+
+[ext_resource type="Texture2D" uid="uid://csmup5mpfe16k" path="res://Inventory/Trash Inventory Icons/trash_test_cube.png" id="1_neg70"]
+[ext_resource type="Script" uid="uid://bn2hm0y6mai0w" path="res://Scripts/Resources/trash_resource_data.gd" id="2_2gk1e"]
+
+[resource]
+script = ExtResource("2_2gk1e")
+id = "0"
+display_name = "test_junk"
+description = "Just a piece of trash."
+icon = ExtResource("1_neg70")
+rarity = 4
+type = 0
+value = 1
+effect_value = 10.0
+fire_rate_multiplier = 1.0
+mass_override = 1.0
+trash_scene_path = "uid://1xfic0py8lgk"
+metadata/_custom_type_script = "uid://bn2hm0y6mai0w"

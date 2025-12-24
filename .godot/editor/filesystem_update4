@@ -1,0 +1,15 @@
+res://Scenes/Player/Gubbins.tscn
+res://Inventory/PlayerInventoryData/player_InventoryDataResource.tres
+res://Inventory/Trash Resource Data/fish_bone_data.tres
+res://Inventory/Trash Resource Data/test_trash.tres
+res://Scripts/InventoryScripts/inventory.gd
+res://main_scene.tscn
+res://Scenes/TrashObjectCreator(Inherited)/trash_base.tscn
+res://Inventory/Trash Objects/trash_test.tscn
+res://Inventory/Trash Objects/The rubbish/fish_bone.tscn
+res://Scenes/UI/hud.tscn
+res://Levels/The_Beach/the_beach.tscn
+res://Assets/Shaders/the_beach.tres
+res://Scripts/Map Scripts/the_beach.gd
+res://Assets/Meshes/grass.res
+res://Assets/Shaders/the_beach.gdshader

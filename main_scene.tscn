@@ -1,0 +1,82 @@
+[gd_scene load_steps=10 format=3 uid="uid://c4sa6c60r1myd"]
+
+[ext_resource type="Script" uid="uid://bs5t2n0jxq56" path="res://Scripts/Map Scripts/main.gd" id="1_d5x1h"]
+[ext_resource type="PackedScene" uid="uid://d4mm6aodbjq00" path="res://Scenes/Player/Gubbins.tscn" id="3_gyfs4"]
+[ext_resource type="PackedScene" uid="uid://car8uievkryqr" path="res://Levels/The_Beach/the_beach.tscn" id="5_8mm7a"]
+[ext_resource type="PackedScene" uid="uid://cw1wx23oqf8is" path="res://Inventory/Trash Objects/The rubbish/fish_bone.tscn" id="5_hq1ik"]
+[ext_resource type="PackedScene" uid="uid://1xfic0py8lgk" path="res://Inventory/Trash Objects/trash_test.tscn" id="6_hq1ik"]
+[ext_resource type="PackedScene" uid="uid://dpckeip4dxw3o" path="res://Scenes/UI/hud.tscn" id="7_nfk4m"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4sd4o"]
+sky_top_color = Color(0.521569, 0.807843, 1, 1)
+sky_horizon_color = Color(0.717647, 0.866667, 0.968627, 1)
+ground_bottom_color = Color(0.717647, 0.866667, 0.968627, 1)
+ground_horizon_color = Color(0.717647, 0.866667, 0.968627, 1)
+
+[sub_resource type="Sky" id="Sky_a6d52"]
+sky_material = SubResource("ProceduralSkyMaterial_4sd4o")
+
+[sub_resource type="Environment" id="Environment_l6sxk"]
+background_mode = 2
+sky = SubResource("Sky_a6d52")
+ambient_light_source = 2
+ambient_light_color = Color(0.615686, 0.615686, 0.615686, 0.721569)
+ambient_light_sky_contribution = 0.0
+tonemap_mode = 2
+glow_enabled = true
+glow_normalized = true
+glow_strength = 0.75
+fog_light_color = Color(0.168627, 0.145098, 0.254902, 1)
+fog_density = 0.0
+volumetric_fog_emission = Color(1, 1, 1, 1)
+
+[node name="MainScene" type="Node3D"]
+script = ExtResource("1_d5x1h")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_l6sxk")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 4.67694, 0)
+light_energy = 0.7
+shadow_enabled = true
+shadow_opacity = 0.45
+sky_mode = 1
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(0.965926, -0.0771301, -0.247059, 0.0780351, 0.996932, -0.00614147, 0.246775, -0.0133471, 0.968981, 0, 4.67694, 0)
+light_energy = 0.03
+sky_mode = 1
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("3_gyfs4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.08544)
+
+[node name="Hud" parent="." instance=ExtResource("7_nfk4m")]
+
+[node name="The_Beach" parent="." instance=ExtResource("5_8mm7a")]
+
+[node name="testItems" type="Node" parent="."]
+
+[node name="Fish_bone" parent="testItems" instance=ExtResource("5_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.997473, 7.83396)
+
+[node name="Fish_bone2" parent="testItems" instance=ExtResource("5_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.997473, 7.83396)
+
+[node name="Fish_bone3" parent="testItems" instance=ExtResource("5_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.997473, 7.83396)
+
+[node name="Fish_bone4" parent="testItems" instance=ExtResource("5_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.997473, 7.83396)
+
+[node name="Fish_bone5" parent="testItems" instance=ExtResource("5_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.997473, 7.83396)
+
+[node name="Fish_bone6" parent="testItems" instance=ExtResource("5_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.997473, 7.83396)
+
+[node name="Fish_bone7" parent="testItems" instance=ExtResource("5_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.997473, 7.83396)
+
+[node name="test_trash" parent="testItems" instance=ExtResource("6_hq1ik")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.11526, 3.50102)

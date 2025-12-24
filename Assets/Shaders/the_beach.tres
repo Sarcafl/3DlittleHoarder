@@ -1,0 +1,186 @@
+[gd_resource type="VisualShader" load_steps=28 format=3 uid="uid://btfjq67trk37e"]
+
+[ext_resource type="Texture2D" uid="uid://rnp3f7ko3su3" path="res://Levels/The_Beach/sand/Ground093C_2K-PNG_Displacement.png" id="1_dx6jm"]
+[ext_resource type="Texture2D" uid="uid://ice8kb0plixh" path="res://Levels/The_Beach/sand/Ground093C_2K-PNG_NormalGL.png" id="2_n7te0"]
+[ext_resource type="Texture2D" uid="uid://bcmq2ru8vkvp4" path="res://Levels/The_Beach/sand/Ground093C_2K-PNG_Roughness.png" id="3_4cbya"]
+[ext_resource type="Texture2D" uid="uid://1dqcqi17ie26" path="res://Levels/The_Beach/grass/Grass005_2K-PNG_AmbientOcclusion.png" id="5_7glvc"]
+[ext_resource type="Texture2D" uid="uid://b1nhf52yrxexm" path="res://Levels/The_Beach/grass/Grass005_2K-PNG_Color.png" id="6_quteb"]
+[ext_resource type="Texture2D" uid="uid://cq1yx045syiyd" path="res://Levels/The_Beach/grass/Grass005_2K-PNG_Displacement.png" id="7_f2q5u"]
+[ext_resource type="Texture2D" uid="uid://jre3jpwyvjky" path="res://Levels/The_Beach/grass/Grass005_2K-PNG_NormalGL.png" id="8_hrhmb"]
+[ext_resource type="Texture2D" uid="uid://dmxaog6p2a6sn" path="res://Levels/The_Beach/grass/Grass005_2K-PNG_Roughness.png" id="9_iheyl"]
+[ext_resource type="Texture2D" uid="uid://8lpqyhgk3itp" path="res://Levels/The_Beach/sand/Ground093C_2K-PNG_AmbientOcclusion.png" id="10_7h8hq"]
+[ext_resource type="Texture2D" uid="uid://csesjueboj8qu" path="res://Levels/The_Beach/sand/Ground093C_2K-PNG_Color.png" id="11_kvjms"]
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_f3luu"]
+texture = ExtResource("1_dx6jm")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_7kfgs"]
+texture = ExtResource("2_n7te0")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_6705r"]
+texture = ExtResource("3_4cbya")
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_l6rdk"]
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_682ph"]
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_h1jfi"]
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_2lcgd"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ltiex"]
+load_path = "res://.godot/imported/vertex_paint.png-33842c78b47b0ef5c0d71e7d5165d469.s3tc.ctex"
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_38133"]
+texture = SubResource("CompressedTexture2D_ltiex")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_2tdgo"]
+texture = ExtResource("5_7glvc")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_51rje"]
+texture = ExtResource("6_quteb")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_2p8cw"]
+texture = ExtResource("7_f2q5u")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_a08k8"]
+texture = ExtResource("8_hrhmb")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_d801r"]
+texture = ExtResource("9_iheyl")
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_7o07u"]
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_ymfh5"]
+texture = ExtResource("10_7h8hq")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_phina"]
+texture = ExtResource("11_kvjms")
+
+[resource]
+code = "shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_lambert, specular_schlick_ggx;
+
+uniform sampler2D tex_frg_3;
+uniform sampler2D tex_frg_9;
+uniform sampler2D tex_frg_17;
+uniform sampler2D tex_frg_12;
+uniform sampler2D tex_frg_6;
+uniform sampler2D tex_frg_8;
+uniform sampler2D tex_frg_2;
+uniform sampler2D tex_frg_5;
+uniform sampler2D tex_frg_11;
+uniform sampler2D tex_frg_10;
+uniform sampler2D tex_frg_4;
+
+
+
+void fragment() {
+// Texture2D:3
+	vec4 n_out3p0 = texture(tex_frg_3, UV);
+
+
+// Texture2D:9
+	vec4 n_out9p0 = texture(tex_frg_9, UV);
+
+
+// Texture2D:17
+	vec4 n_out17p0 = texture(tex_frg_17, UV);
+
+
+// Mix:7
+	float n_out7p0 = mix(n_out3p0.x, n_out9p0.x, n_out17p0.x);
+
+
+// Texture2D:12
+	vec4 n_out12p0 = texture(tex_frg_12, UV);
+
+
+// Texture2D:6
+	vec4 n_out6p0 = texture(tex_frg_6, UV);
+
+
+// Mix:16
+	float n_out16p0 = mix(n_out12p0.x, n_out6p0.x, n_out17p0.x);
+
+
+// Texture2D:8
+	vec4 n_out8p0 = texture(tex_frg_8, UV);
+
+
+// Texture2D:2
+	vec4 n_out2p0 = texture(tex_frg_2, UV);
+
+
+// Mix:13
+	float n_out13p0 = mix(n_out8p0.x, n_out2p0.x, n_out17p0.x);
+
+
+// Texture2D:5
+	vec4 n_out5p0 = texture(tex_frg_5, UV);
+
+
+// Texture2D:11
+	vec4 n_out11p0 = texture(tex_frg_11, UV);
+
+
+// Mix:15
+	float n_out15p0 = mix(n_out5p0.x, n_out11p0.x, n_out17p0.x);
+
+
+// Texture2D:10
+	vec4 n_out10p0 = texture(tex_frg_10, UV);
+
+
+// Texture2D:4
+	vec4 n_out4p0 = texture(tex_frg_4, UV);
+
+
+// Mix:14
+	float n_out14p0 = mix(n_out10p0.x, n_out4p0.x, n_out17p0.x);
+
+
+// Output:0
+	ALBEDO = vec3(n_out7p0);
+	ROUGHNESS = n_out16p0;
+	AO = n_out13p0;
+	NORMAL = vec3(n_out15p0);
+	NORMAL_MAP_DEPTH = n_out14p0;
+
+
+}
+"
+graph_offset = Vector2(-510.914, -119.359)
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_2tdgo")
+nodes/fragment/2/position = Vector2(-906.396, 59.4224)
+nodes/fragment/3/node = SubResource("VisualShaderNodeTexture_51rje")
+nodes/fragment/3/position = Vector2(-1260, 200)
+nodes/fragment/4/node = SubResource("VisualShaderNodeTexture_2p8cw")
+nodes/fragment/4/position = Vector2(-900, 680)
+nodes/fragment/5/node = SubResource("VisualShaderNodeTexture_a08k8")
+nodes/fragment/5/position = Vector2(-1260, 980)
+nodes/fragment/6/node = SubResource("VisualShaderNodeTexture_d801r")
+nodes/fragment/6/position = Vector2(-920, 1420)
+nodes/fragment/7/node = SubResource("VisualShaderNodeMix_7o07u")
+nodes/fragment/7/position = Vector2(-260, 260)
+nodes/fragment/8/node = SubResource("VisualShaderNodeTexture_ymfh5")
+nodes/fragment/8/position = Vector2(-920, -240)
+nodes/fragment/9/node = SubResource("VisualShaderNodeTexture_phina")
+nodes/fragment/9/position = Vector2(-1260.24, 505.544)
+nodes/fragment/10/node = SubResource("VisualShaderNodeTexture_f3luu")
+nodes/fragment/10/position = Vector2(-900, 460)
+nodes/fragment/11/node = SubResource("VisualShaderNodeTexture_7kfgs")
+nodes/fragment/11/position = Vector2(-1260, 1200)
+nodes/fragment/12/node = SubResource("VisualShaderNodeTexture_6705r")
+nodes/fragment/12/position = Vector2(-900, 1080)
+nodes/fragment/13/node = SubResource("VisualShaderNodeMix_l6rdk")
+nodes/fragment/13/position = Vector2(-280, -120)
+nodes/fragment/14/node = SubResource("VisualShaderNodeMix_682ph")
+nodes/fragment/14/position = Vector2(-200, 580)
+nodes/fragment/15/node = SubResource("VisualShaderNodeMix_h1jfi")
+nodes/fragment/15/position = Vector2(-200, 900)
+nodes/fragment/16/node = SubResource("VisualShaderNodeMix_2lcgd")
+nodes/fragment/16/position = Vector2(-240, 1260)
+nodes/fragment/17/node = SubResource("VisualShaderNodeTexture_38133")
+nodes/fragment/17/position = Vector2(-600, 460)
+nodes/fragment/connections = PackedInt32Array(8, 0, 13, 0, 2, 0, 13, 1, 3, 0, 7, 0, 9, 0, 7, 1, 10, 0, 14, 0, 4, 0, 14, 1, 5, 0, 15, 0, 11, 0, 15, 1, 12, 0, 16, 0, 6, 0, 16, 1, 17, 0, 13, 2, 17, 0, 7, 2, 17, 0, 15, 2, 17, 0, 16, 2, 13, 0, 0, 6, 7, 0, 0, 0, 15, 0, 0, 8, 16, 0, 0, 3, 14, 0, 0, 10, 17, 0, 14, 2)

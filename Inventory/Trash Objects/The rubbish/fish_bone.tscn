@@ -1,0 +1,18 @@
+[gd_scene load_steps=5 format=3 uid="uid://cw1wx23oqf8is"]
+
+[ext_resource type="PackedScene" uid="uid://uuoq0p7yf65a" path="res://Scenes/TrashObjectCreator(Inherited)/trash_base.tscn" id="1_gm4bd"]
+[ext_resource type="ArrayMesh" uid="uid://cefhr817vgecj" path="res://Inventory/Trash Meshes/fish_bone_mesh.res" id="2_axcjd"]
+[ext_resource type="Resource" uid="uid://ljdlwx5wgk8u" path="res://Inventory/Trash Resource Data/fish_bone_data.tres" id="2_qk5yy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_axcjd"]
+size = Vector3(0.2, 1.981, 0.771)
+
+[node name="Fish_bone" instance=ExtResource("1_gm4bd")]
+data = ExtResource("2_qk5yy")
+
+[node name="MeshInstance3D" parent="." index="0"]
+mesh = ExtResource("2_axcjd")
+
+[node name="CollisionShape3D" parent="." index="1"]
+transform = Transform3D(0.0169987, 0.999856, 0, -0.999856, 0.0169987, 0, 0, 0, 1, -0.111414, 0.0113478, 0.0345459)
+shape = SubResource("BoxShape3D_axcjd")

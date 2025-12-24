@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="TrashData" load_steps=3 format=3 uid="uid://ljdlwx5wgk8u"]
+
+[ext_resource type="Texture2D" uid="uid://ceigrqokp5u63" path="res://Inventory/Trash Textures/The rubbish/fish_texture64x64.png" id="1_jsbn5"]
+[ext_resource type="Script" uid="uid://bn2hm0y6mai0w" path="res://Scripts/Resources/trash_resource_data.gd" id="2_hnsrp"]
+
+[resource]
+script = ExtResource("2_hnsrp")
+id = "1"
+display_name = "FishBone"
+description = "Not the kind you make a wish on"
+icon = ExtResource("1_jsbn5")
+rarity = 0
+type = 0
+value = 1
+effect_value = 1.0
+fire_rate_multiplier = 3.0
+mass_override = 1.0
+trash_scene_path = "uid://cw1wx23oqf8is"
+metadata/_custom_type_script = "uid://bn2hm0y6mai0w"

@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://uuoq0p7yf65a"]
+
+[ext_resource type="Script" uid="uid://b3d5ffabxwr7y" path="res://Scripts/Resources/trash_object.gd" id="1_f8dsy"]
+
+[node name="trash_base" type="RigidBody3D"]
+script = ExtResource("1_f8dsy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]

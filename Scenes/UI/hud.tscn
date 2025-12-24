@@ -1,0 +1,98 @@
+[gd_scene load_steps=4 format=3 uid="uid://dpckeip4dxw3o"]
+
+[ext_resource type="Script" uid="uid://dx81y2dy74yac" path="res://Scripts/UI scripts/hud.gd" id="1_sprlj"]
+[ext_resource type="Resource" uid="uid://co43el4nelrdh" path="res://Inventory/PlayerInventoryData/player_InventoryDataResource.tres" id="2_ny26j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ny26j"]
+bg_color = Color(1, 1, 1, 0.313726)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+
+[node name="Hud" type="Control" node_paths=PackedStringArray("prev_texture", "selected_texture", "next_texture", "count_label", "panel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sprlj")
+inventory_reference = ExtResource("2_ny26j")
+prev_texture = NodePath("VBoxContainer/ItemBox/PreviousItem/PreviousItemTexture")
+selected_texture = NodePath("VBoxContainer/ItemBox/SelectedItem/Panel/SelectedItemTexture")
+next_texture = NodePath("VBoxContainer/ItemBox/NextItem/NextItemTexture")
+count_label = NodePath("VBoxContainer/Item_count")
+panel = NodePath("VBoxContainer/ItemBox/SelectedItem/Panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.02
+anchor_top = 0.02
+anchor_right = 0.02
+anchor_bottom = 0.02
+offset_right = 200.0
+offset_bottom = 96.0
+
+[node name="ItemBox" type="HBoxContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(192, 64)
+layout_mode = 2
+
+[node name="PreviousItem" type="PanelContainer" parent="VBoxContainer/ItemBox"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PreviousItemTexture" type="TextureRect" parent="VBoxContainer/ItemBox/PreviousItem"]
+modulate = Color(1, 1, 1, 0.392157)
+layout_mode = 2
+expand_mode = 1
+
+[node name="SelectedItem" type="PanelContainer" parent="VBoxContainer/ItemBox"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="VBoxContainer/ItemBox/SelectedItem"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ny26j")
+
+[node name="SelectedItemTexture" type="TextureRect" parent="VBoxContainer/ItemBox/SelectedItem/Panel"]
+layout_mode = 2
+offset_right = 64.0
+offset_bottom = 64.0
+
+[node name="NextItem" type="PanelContainer" parent="VBoxContainer/ItemBox"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="NextItemTexture" type="TextureRect" parent="VBoxContainer/ItemBox/NextItem"]
+modulate = Color(1, 1, 1, 0.392157)
+layout_mode = 2
+expand_mode = 1
+
+[node name="Item_count" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="Health Stat" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.98
+anchor_top = 0.02
+anchor_right = 0.98
+anchor_bottom = 0.02
+offset_left = -264.0
+offset_bottom = 64.0
+grow_horizontal = 0
+
+[node name="HealthFloatValue" type="Label" parent="Health Stat"]
+layout_mode = 2
+text = "100"
+horizontal_alignment = 2
+
+[node name="HealthProgressBar" type="ProgressBar" parent="Health Stat"]
+layout_mode = 2
